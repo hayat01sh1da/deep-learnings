@@ -9,7 +9,7 @@
 
 - WSL (Ubuntu 25.10)
 - Python 3.14.11
-- pip 26.3
+- pip 26.3.1
 
 ## 2. READMEs
 
