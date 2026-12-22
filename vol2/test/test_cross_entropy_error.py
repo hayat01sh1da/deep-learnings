@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from cross_entropy_error import cross_entropy_error
 
@@ -16,4 +17,4 @@ def test_cross_entropy_error():
         [0, 1, 0, 0],
         [0, 1, 0, 0],
     ])
-    assert cross_entropy_error(y, t) == 0.5879459847664801
+    assert cross_entropy_error(y, t) == pytest.approx(0.5879459847664801, rel=1e-12)

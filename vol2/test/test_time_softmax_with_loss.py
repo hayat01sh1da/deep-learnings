@@ -23,7 +23,7 @@ def setup():
 
 def test_forward(setup):
     layer, xs, ts = setup
-    assert layer.forward(xs, ts) == 1.1399003832212435
+    assert layer.forward(xs, ts) == pytest.approx(1.1399003832212435, rel=1e-12)
 
 
 def test_backward(setup):

@@ -41,7 +41,7 @@ def test_take_out_query(cbm_setup):
 def test_cos_similarity(cbm_setup):
     x = cbm_setup['co_matrix'][cbm_setup['word_to_id']['you']]
     y = cbm_setup['co_matrix'][cbm_setup['word_to_id']['i']]
-    assert cbm_setup['cbm']._cos_similarity(x, y) == 0.7071067691154799
+    assert cbm_setup['cbm']._cos_similarity(x, y) == pytest.approx(0.7071067691154799, rel=1e-12)
 
 
 def test_calc_cos_similarity(cbm_setup):

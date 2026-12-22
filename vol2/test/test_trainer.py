@@ -3,7 +3,7 @@ import time
 
 import numpy as np
 import pytest
-from numpy.testing import assert_array_equal
+from numpy.testing import assert_allclose
 
 from sgd import SGD
 from spiral import load_data
@@ -67,20 +67,21 @@ def test_evaluate(setup):
     average_loss, training_status = trainer._evaluate(
         total_loss, 1, time.time(), 0, 1, max_iters,
     )
-    assert average_loss == 1.0982153338384055
+    assert average_loss == pytest.approx(1.0982153338384055, rel=1e-12)
     assert training_status == '| epoch 1 |  iter 2 / 9 | time 0[s] | loss 1.10'
 
 
 def test_fit(setup):
     trainer, x, t, _ = setup
     training_process = trainer.fit(x, t)
-    assert_array_equal(
+    assert_allclose(
         np.array(trainer.loss_list),
         np.array([
             1.095670688853155, 1.166632183444487, 1.1176750111873825, 1.1790605366611793,
             1.1308071491715788, 1.1796679902482832, 1.1401573329955508, 1.1263507954471639,
             1.1260232915246664, 1.1018855740540143,
         ]),
+        rtol=1e-12,
     )
     assert training_process == [
         '| epoch 1 |  iter 1 / 9 | time 0[s] | loss 1.10',

@@ -25,7 +25,7 @@ def setup():
 
 def test_forward(setup):
     softmax_with_loss, x, t = setup
-    assert softmax_with_loss.forward(x, t) == 0.5879459780961449
+    assert softmax_with_loss.forward(x, t) == pytest.approx(0.5879459780961449, rel=1e-12)
 
 
 def test_backward(setup):
