@@ -7,6 +7,8 @@ from negative_sampling_loss import NegativeSamplingLoss
 
 @pytest.fixture
 def setup():
+    # Seed so np.random-driven values are deterministic (avoids flaky range asserts).
+    np.random.seed(0)
     W = np.arange(21).reshape(7, 3)
     corpus = np.array([0, 1, 2, 3, 4, 1, 5, 2, 6])
     nsl = NegativeSamplingLoss(W, corpus)

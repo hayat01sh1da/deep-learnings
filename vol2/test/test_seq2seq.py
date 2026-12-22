@@ -6,6 +6,8 @@ from seq2seq import Seq2Seq
 
 @pytest.fixture
 def setup():
+    # Seed so np.random-driven values are deterministic (avoids flaky range asserts).
+    np.random.seed(0)
     seq2seq = Seq2Seq(13, 100, 100)
     xs = np.random.randint(0, 13, (13, 100))
     ts = np.random.randint(0, 13, (13, 100))

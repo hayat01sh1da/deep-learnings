@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 
 from ptb import load_data
@@ -6,6 +7,8 @@ from rnnlm_gen import RNNLMGen
 
 @pytest.fixture
 def setup():
+    # Seed so np.random-driven values are deterministic (avoids flaky range asserts).
+    np.random.seed(0)
     _, word_to_id, id_to_word = load_data('train')
     rnnlm_gen = RNNLMGen()
     rnnlm_gen.load_params('../pkl/better_rnnlm.pkl')

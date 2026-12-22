@@ -7,6 +7,8 @@ from simple_rnnlm import SimpleRNNLM
 
 @pytest.fixture
 def setup():
+    # Seed so np.random-driven values are deterministic (avoids flaky range asserts).
+    np.random.seed(0)
     cbm = CountBasedMethod()
     word_list = cbm.text_to_word_list('You said good-bye and I said hello.')
     word_to_id, *_ = cbm.preprocess(word_list)
