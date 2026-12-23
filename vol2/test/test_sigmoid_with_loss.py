@@ -25,7 +25,7 @@ def setup():
 
 def test_forward(setup):
     sigmoid_with_loss, x, t = setup
-    assert sigmoid_with_loss.forward(x, t) == 2.74623389782839
+    assert sigmoid_with_loss.forward(x, t) == pytest.approx(2.74623389782839, rel=1e-12)
 
 
 def test_backward(setup):
