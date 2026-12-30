@@ -6,7 +6,7 @@ cycler==0.12.1
 flake8==7.5.0
 fonttools==4.69.1
 iniconfig==2.3.1
-invoke==3.0.3
+invoke==3.0.4
 kiwisolver==1.5.1
 librt==0.17.0
 matplotlib==3.11.2
